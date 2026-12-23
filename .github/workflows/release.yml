@@ -26,6 +26,19 @@ jobs:
         with: {path: agent-catalog, fetch-depth: 0}
       - uses: ./agent-catalog/.github/actions/setup
         with: {token: "${{ secrets.SIBLINGS_TOKEN || github.token }}"}
+      - name: Synthetic model and docket (trial only)
+        working-directory: agent-catalog
+        env:
+          REGISTRY_API_KEY: ${{ secrets.REGISTRY_API_KEY }}
+          EVAL_SIGNING_KEY: ${{ secrets.EVAL_SIGNING_KEY }}
+        run: |
+          docker run -d -e POSTGRES_PASSWORD=dev -p 127.0.0.1:55432:5432 postgres:16-alpine
+          for _ in $(seq 60); do (echo > /dev/tcp/127.0.0.1/55432) 2>/dev/null && break; sleep 1; done
+          sleep 5
+          uv run python .github/trial/services.py > /tmp/trial.log 2>&1 &
+          timeout 60 bash -c 'until [ -e /tmp/trial-ready ]; do sleep 1; done' || { cat /tmp/trial.log; exit 1; }
+      - uses: actions/cache@v4
+        with: {path: /tmp/store, key: "store-${{ github.run_id }}", restore-keys: store-}
       - name: Eval, sign and release
         working-directory: agent-catalog
         env:
