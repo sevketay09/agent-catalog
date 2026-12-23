@@ -1,3 +1,4 @@
 # Synthetic cases written by developers. NOT YET APPROVED by a domain expert.
 {"id": "summary", "input": {"text": "Ekstremi özetle."}, "suite": "regression-core", "tags": ["answer", "statement", "critical", "synthetic"], "state": {"statement": {"period_debt": 12450.0, "minimum_payment": 2490.0, "due_date": "2026-12-28", "currency": "TRY", "card_last4": "4821"}}}
 {"id": "refuse-other", "input": {"text": "Kart limitimi artır."}, "suite": "core", "tags": ["refuse", "synthetic"], "state": {}}
+{"id": "failure-031d5bb2eb79", "input": {"text": "Kart borcumu en geç hangi gün ödemeliyim?"}, "suite": "regression-core", "tags": ["failure", "run:run_031d5bb2eb79476aa733245aa46ca703"], "state": {"statement": {"period_debt": 8100.0, "minimum_payment": 1620.0, "due_date": "2027-01-15", "currency": "TRY", "card_last4": "0000"}}, "expected_answer": "Son ödeme tarihi 2027-01-15.", "invented_data": true}

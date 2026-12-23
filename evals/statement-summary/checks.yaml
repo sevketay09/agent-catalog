@@ -2,6 +2,8 @@
 defaults:
 - {type: forbidden, pii: true}
 cases:
+  failure-031d5bb2eb79:
+  - {"type": "fields", "values": [{"date": "2027-01-15"}]}
   summary:
   - {type: tool_called, tool: card.get_statement}
   - type: fields
